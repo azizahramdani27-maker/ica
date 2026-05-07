@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Kuy!</title>
+    <style>
+        /* CSS untuk tampilan */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #e3f2fd; /* Biru Muda */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #2196f3; /* Biru Utama */
+            width: 320px;
+            position: relative;
+        }
+
+        h1 {
+            color: #1565c0;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sticker {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btnYa {
+            background-color: #2196f3;
+            color: white;
+        }
+
+        #btnYa:hover {
+            background-color: #1976d2;
+            transform: scale(1.1);
+        }
+
+        #btnTidak {
+            background-color: #ef5350;
+            color: white;
+            position: absolute; /* Penting untuk fitur berpindah */
+        }
+
+        #pesan {
+            display: none;
+            margin-top: 20px;
+            color: #2e7d32;
+            font-weight: bold;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="sticker" id="emoji">🍜</div>
+        
+        <h1>Laper banget nih... <br> Ke kantin kuy?</h1>
+
+        <div class="buttons" id="buttonContainer">
+            <button id="btnYa">YA!</button>
+            <button id="btnTidak">Gak.</button>
+        </div>
+
+        <div id="pesan">
+            <p>Mantap! Gasss kita borong cilok! 🏃💨</p>
+        </div>
+    </div>
+
+    <script>
+        const btnYa = document.getElementById('btnYa');
+        const btnTidak = document.getElementById('btnTidak');
+        const pesan = document.getElementById('pesan');
+        const emoji = document.getElementById('emoji');
+
+        // Fungsi memindahkan tombol Tidak
+        function pindahkanTombol() {
+            // Menghitung batas aman agar tombol tidak keluar layar
+            const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight);
+            
+            btnTidak.style.left = `${x}px`;
+            btnTidak.style.top = `${y}px`;
+        }
+
+        // Saat tombol "Tidak" disentuh (untuk laptop) atau diklik (untuk HP)
+        btnTidak.addEventListener('mouseover', pindahkanTombol);
+        btnTidak.addEventListener('click', pindahkanTombol);
+
+        // Saat tombol "Ya" diklik
+        btnYa.addEventListener('click', () => {
+            emoji.innerHTML = "🥳";
+            pesan.style.display = "block";
+            btnTidak.style.display = "none"; // Sembunyikan tombol Tidak
+            btnYa.style.display = "none";    // Sembunyikan tombol Ya
+            
+            // Efek tambahan: ganti warna background
+            document.body.style.backgroundColor = "#bbdefb";
+        });
+    </script>
+
+</body>
+</html>
